@@ -1,17 +1,17 @@
-body {
+body[b-rhzndc6lo3] {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.container {
+.container[b-rhzndc6lo3] {
 display: flex;
 justify-content: center;
 align-items: center;
 margin:auto
 }
 
-.form-container{
+.form-container[b-rhzndc6lo3]{
   display: flex;
   align-items: flex-start;
   gap: 40px;
@@ -22,7 +22,7 @@ margin:auto
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-form {
+form[b-rhzndc6lo3] {
   display: flex;
   flex-direction: column;
   width: 300px;
@@ -35,21 +35,21 @@ form {
   box-shadow: none;
 }
 
-.form-group {
+.form-group[b-rhzndc6lo3] {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.form-group label,
-.form-group legend {
+.form-group label[b-rhzndc6lo3],
+.form-group legend[b-rhzndc6lo3] {
   color: #333333;
   font-weight: 600;
 }
 
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group select {
+.form-group input[type="text"][b-rhzndc6lo3],
+.form-group input[type="number"][b-rhzndc6lo3],
+.form-group select[b-rhzndc6lo3] {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid #c8ced8;
@@ -57,31 +57,31 @@ form {
   outline: none;
 }
 
-.form-group input:focus:not([type="radio"]),
-.form-group select:focus:not([type="radio"]) {
+.form-group input:focus:not([type="radio"])[b-rhzndc6lo3],
+.form-group select:focus:not([type="radio"])[b-rhzndc6lo3] {
   border-color: #0461be;
   box-shadow: 0 0 0 3px rgba(4, 97, 190, 0.12);
 }
 
-.form-group fieldset {
+.form-group fieldset[b-rhzndc6lo3] {
   padding: 10px;
   border: 1px solid #c8ced8;
   border-radius: 6px;
 }
 
-.form-group fieldset legend {
+.form-group fieldset legend[b-rhzndc6lo3] {
   width: auto;
   padding: 0 6px;
   font-size: inherit;
 }
 
-.form-group fieldset label {
+.form-group fieldset label[b-rhzndc6lo3] {
   display: inline;
   margin-right: 10px;
   font-weight: normal;
 }
 
-form button[type="submit"] {
+form button[type="button"][b-rhzndc6lo3] {
   padding: 9px 12px;
   color: #ffffff;
   background: #0461be;
@@ -91,39 +91,42 @@ form button[type="submit"] {
   cursor: pointer;
 }
 
-form button[type="submit"]:hover {
+form button[type="button"]:hover[b-rhzndc6lo3] {
   background: #034d96;
 }
 
-.error-messages {
+.error-messages[b-rhzndc6lo3] {
   color: #d32f2f;
   font-size: 12px;
   margin-top: 8px;
 }
 
-.error-messages p{
+.error-messages p[b-rhzndc6lo3]{
   font-size: 16px;
   margin-bottom: 4px;
 }
 
-.error-messages ul{
+.error-messages ul[b-rhzndc6lo3]{
   padding-left: 20px;
   margin: 0;
 }
 
-.success-message {
+.success-message[b-rhzndc6lo3] {
   color: #388e3c;
   font-size: 16px;
   margin: 8px auto;
   width: fit-content;
 }
 
-.details {
+.details[b-rhzndc6lo3] {
   box-sizing: border-box;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.details p{
+.details p[b-rhzndc6lo3]{
   margin: 0 0 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid #e8ebf0;
@@ -133,13 +136,13 @@ form button[type="submit"]:hover {
   text-transform: uppercase;
 }
 
-.details  ul{
+.details  ul[b-rhzndc6lo3]{
   margin: 0;
   list-style: none;
   padding-left: 0;
 }
 
-.details  ul li{
+.details  ul li[b-rhzndc6lo3]{
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -149,11 +152,11 @@ form button[type="submit"]:hover {
   font-size: 16px;
 }
 
-.details ul li:last-child {
+.details ul li:last-child[b-rhzndc6lo3] {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.details ul li strong {
+.details ul li strong[b-rhzndc6lo3] {
   color: #333333;
 }

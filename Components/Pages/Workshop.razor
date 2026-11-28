@@ -1,4 +1,5 @@
 @page "/workshop"
+@using System.Text.Json
 @using WorkshopApp
 @rendermode InteractiveServer
 
@@ -39,7 +40,6 @@
                     </InputRadioGroup>
                 </fieldset>
             </span>
-
             <button type="button" @onclick="Register">Register</button>
         </form>
         @if (errors.Count > 0)
@@ -69,6 +69,10 @@
                 <li><strong>Workshop:</strong> @registration.Workshop</li>
                 <li><strong>Laptop required:</strong> @(registration.NeedsLaptop ? "Yes" : "No")</li>
             </ul>
+            <p>Information about the workshop</p>
+            <ul>
+                <li><strong>Current tempature in Dundalk:</strong> @weathermessage</li>
+            </ul>
         </div>
     }
 </div>
@@ -84,9 +88,24 @@
 
     List<Registration> studentlist = new List<Registration>();
     string[] validWorkshops = { "Web Development", "Data Science", "Cyber Security" };
+    string weathermessage = "";
 
-    void Register()
+    async Task getweather()
     {
+        HttpClient client = new HttpClient();
+
+        string response = await
+        client.GetStringAsync("https://api.open-meteo.com/v1/forecast?latitude=54&longitude=-6.4167&current=temperature_2m&utm_source=chatgpt.com");
+        JsonDocument data = JsonDocument.Parse(response);
+        double tempature = data.RootElement.GetProperty("current").GetProperty("temperature_2m").GetDouble();
+        weathermessage = tempature + "°C";
+    }
+
+    async Task Register()
+    {
+        errors.Clear();
+        registration = null;
+
         if (string.IsNullOrWhiteSpace(FirstName))
         {
             errors.Add("First name is required.");
@@ -116,6 +135,19 @@
         Registration r = new Registration(FirstName, Age, SelectedWorkshop, NeedsLaptop);
 
         registration = r;
+
+        try
+        {
+            await getweather();
+        }
+        catch (HttpRequestException)
+        {
+            weathermessage = "Weather information is currently unavailable";
+        }
+        catch (TaskCanceledException)
+        {
+            weathermessage = "The weather request timed out";
+        }
     }
 
 }

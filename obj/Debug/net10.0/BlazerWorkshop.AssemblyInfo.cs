@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazerWorkshop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b99f4d0faf8846dba470b0d187076164aa21a8c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ac3785d406ea84319cafec5abeeb27de38529b9")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazerWorkshop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazerWorkshop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
