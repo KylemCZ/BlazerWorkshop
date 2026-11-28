@@ -1,0 +1,121 @@
+@page "/workshop"
+@using WorkshopApp
+@rendermode InteractiveServer
+
+
+<div class="form-container">
+    <div>
+        <form>
+            <span class="form-group">
+                <label>First name:</label>
+                <input type="text" @bind="FirstName" name="FirstName" placeholder="Enter your first name" required />
+            </span>
+
+            <span class="form-group">
+                <label>Age:</label>
+                <input type="number" @bind="Age" name="Age" min="1" max="120" placeholder="Enter your age" required />
+            </span>
+
+            <span class="form-group">
+                <label>Workshop:</label>
+                <select @bind="SelectedWorkshop" name="Workshop" required>
+                    <option value="">Select Workshop</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Cyber Security">Cyber Security</option>
+                </select>
+            </span>
+
+            <span class="form-group">
+                <fieldset>
+                    <legend>Laptop required:</legend>
+
+                    <InputRadioGroup @bind-Value="NeedsLaptop">
+                        <InputRadio TValue="bool" id="laptopYes" Value="@(true)" />
+                        <label for="laptopYes">Yes</label>
+
+                        <InputRadio TValue="bool" id="laptopNo" Value="@(false)" />
+                        <label for="laptopNo">No</label>
+                    </InputRadioGroup>
+                </fieldset>
+            </span>
+
+            <button type="button" @onclick="Register">Register</button>
+        </form>
+        @if (errors.Count > 0)
+        {
+            <div class="error-messages">
+                <p>Please fix the following:</p>
+                <ul>
+                    @foreach (var error in errors)
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            </div>
+        }
+        @if (registration != null)
+        {
+            <p class="success-message">Registration submitted successfully!</p>
+        }
+    </div>
+    @if (registration != null)
+    {
+        <div class="details">
+            <p>Confirmation of the details</p>
+            <ul>
+                <li><strong>First name:</strong> @registration.FirstName</li>
+                <li><strong>Age:</strong> @registration.Age</li>
+                <li><strong>Workshop:</strong> @registration.Workshop</li>
+                <li><strong>Laptop required:</strong> @(registration.NeedsLaptop ? "Yes" : "No")</li>
+            </ul>
+        </div>
+    }
+</div>
+
+@code {
+
+    string FirstName = "";
+    int Age = 0;
+    string SelectedWorkshop = "";
+    bool NeedsLaptop = false;
+    Registration? registration;
+    public List<string> errors = new List<string>();
+
+    List<Registration> studentlist = new List<Registration>();
+    string[] validWorkshops = { "Web Development", "Data Science", "Cyber Security" };
+
+    void Register()
+    {
+        if (string.IsNullOrWhiteSpace(FirstName))
+        {
+            errors.Add("First name is required.");
+        }
+
+        if (Age is < 1 or > 120)
+        {
+            errors.Add("Age must be between 1 and 120.");
+        }
+        
+
+        if (string.IsNullOrWhiteSpace(SelectedWorkshop))
+        {
+            errors.Add("Choose a workshop.");
+        }
+        else if (!validWorkshops.Contains(SelectedWorkshop))
+        {
+            errors.Add("Please select a valid workshop.");
+        }
+
+        //stop if anything is invalid
+        if (errors.Count > 0)
+        {
+            return;
+        }
+
+        Registration r = new Registration(FirstName, Age, SelectedWorkshop, NeedsLaptop);
+
+        registration = r;
+    }
+
+}
