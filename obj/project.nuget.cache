@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "TU/21n+jVrM=",
+  "success": true,
+  "projectFilePath": "C:\\c#\\BlazerWorkshop\\BlazerWorkshop.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Jakub\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.12\\microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512"
+  ],
+  "logs": []
+}
