@@ -1,0 +1,159 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+display: flex;
+justify-content: center;
+align-items: center;
+margin:auto
+}
+
+.form-container{
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #d9dee7;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  box-sizing: border-box;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label,
+.form-group legend {
+  color: #333333;
+  font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #c8ced8;
+  border-radius: 6px;
+  outline: none;
+}
+
+.form-group input:focus:not([type="radio"]),
+.form-group select:focus:not([type="radio"]) {
+  border-color: #0461be;
+  box-shadow: 0 0 0 3px rgba(4, 97, 190, 0.12);
+}
+
+.form-group fieldset {
+  padding: 10px;
+  border: 1px solid #c8ced8;
+  border-radius: 6px;
+}
+
+.form-group fieldset legend {
+  width: auto;
+  padding: 0 6px;
+  font-size: inherit;
+}
+
+.form-group fieldset label {
+  display: inline;
+  margin-right: 10px;
+  font-weight: normal;
+}
+
+form button[type="submit"] {
+  padding: 9px 12px;
+  color: #ffffff;
+  background: #0461be;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+  background: #034d96;
+}
+
+.error-messages {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.error-messages p{
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.error-messages ul{
+  padding-left: 20px;
+  margin: 0;
+}
+
+.success-message {
+  color: #388e3c;
+  font-size: 16px;
+  margin: 8px auto;
+  width: fit-content;
+}
+
+.details {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.details p{
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8ebf0;
+  color: #333333;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.details  ul{
+  margin: 0;
+  list-style: none;
+  padding-left: 0;
+}
+
+.details  ul li{
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f2f5;
+  color: #555555;
+  font-size: 16px;
+}
+
+.details ul li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.details ul li strong {
+  color: #333333;
+}
