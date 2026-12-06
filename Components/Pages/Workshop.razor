@@ -125,7 +125,7 @@
             errors.Add("First name is required.");
         }
 
-        if (Age is < 1 or > 120)
+        if (!Registration.IsValidAge(Age))
         {
             errors.Add("Age must be between 1 and 120.");
         }

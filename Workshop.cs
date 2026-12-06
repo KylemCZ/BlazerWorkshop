@@ -13,6 +13,8 @@ public class Registration
         this.Age = age;
         this.Workshop = workshop;
         this.NeedsLaptop = needsLaptop;
+
+
     }
 
     public override bool Equals(object? obj)
@@ -27,5 +29,10 @@ public class Registration
     public override int GetHashCode()
     {
         return base.GetHashCode();
+    }
+
+    public static bool IsValidAge(int age)
+    {
+        return age >= 1 && age <= 120;
     }
 }
