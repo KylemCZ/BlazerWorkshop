@@ -72,6 +72,7 @@
             <p>Information about the workshop</p>
             <ul>
                 <li><strong>Current tempature in Dundalk:</strong> @weathermessage</li>
+                <li><strong>Next Irish public holiday:</strong> @holidaymessage</li>
             </ul>
         </div>
     }
@@ -89,6 +90,7 @@
     List<Registration> studentlist = new List<Registration>();
     string[] validWorkshops = { "Web Development", "Data Science", "Cyber Security" };
     string weathermessage = "";
+    string holidaymessage = "";
 
     async Task getweather()
     {
@@ -99,6 +101,18 @@
         JsonDocument data = JsonDocument.Parse(response);
         double tempature = data.RootElement.GetProperty("current").GetProperty("temperature_2m").GetDouble();
         weathermessage = tempature + "°C";
+    }
+
+    async Task getholiday()
+    {
+        HttpClient client = new HttpClient();
+
+        string response = await
+        client.GetStringAsync("https://date.nager.at/api/v3/NextPublicHolidays/IE");
+        JsonDocument data = JsonDocument.Parse(response);
+        string? date = data.RootElement[0].GetProperty("date").GetString();
+        string? name = data.RootElement[0].GetProperty("name").GetString();
+        holidaymessage = date + " " + name;
     }
 
     async Task Register()
@@ -147,6 +161,19 @@
         catch (TaskCanceledException)
         {
             weathermessage = "The weather request timed out";
+        }
+
+        try
+        {
+            await getholiday();
+        }
+        catch (HttpRequestException)
+        {
+            holidaymessage = "Holiday information is currently unavailable";
+        }
+        catch (TaskCanceledException)
+        {
+            holidaymessage = "The holiday request timed out";
         }
     }
 
