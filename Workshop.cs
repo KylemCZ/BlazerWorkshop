@@ -17,20 +17,6 @@ public class Registration
 
     }
 
-    public override bool Equals(object? obj)
-    {
-        if (obj is Registration r)
-        {
-            return true;
-        }
-        return false;
-    }
-
-    public override int GetHashCode()
-    {
-        return base.GetHashCode();
-    }
-
     public static bool IsValidAge(int age)
     {
         return age >= 1 && age <= 120;
